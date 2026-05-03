@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACADEX - Student Performance Hub</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Mssss. NAV -->
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <h1>ACADEX</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#marks">My Marks</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#tasks">Tasks & Goals</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- LOGIN / ONBOARDING -->
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-card">
+            <h2>Welcome to ACADEX</h2>
+            <p>Your personal academic performance tracker</p>
+            <div class="login-form">
+                <div class="field-group">
+                    <label>Your Email</label>
+                    <input type="email" id="login-email" placeholder="you@school.edu" />
+                </div>
+                <div class="field-group">
+                    <label>Your Name</label>
+                    <input type="text" id="login-name" placeholder="What should we call you?" />
+                </div>
+                <button class="btn-main" onclick="doLogin()">Let's Go →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-sec" id="home">
+        <div class="hero-content">
+            <h2>Track Every Mark.<br />Own Every Grade.</h2>
+            <p>Log your mocks, watch your progress, and hit your targets.</p>
+            <div class="hero-stats">
+                <div class="hstat"><span id="h-mocks">0</span><small>Mocks Logged</small></div>
+                <div class="hstat"><span id="h-avg">—</span><small>Overall Avg</small></div>
+                <div class="hstat"><span id="h-tasks">0</span><small>Tasks Today</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY / PLAYER CARD SECTION -->
+    <section class="quest" id="dashboard">
+        <div class="question">
+            <div class="why" id="greet-name">Hey, Student 👋</div>
+            <div class="lorem">You've been grinding. Here's your battle card — your level, XP, and how far you've come
+                since you started logging your marks. Keep going.</div>
+            <div class="player-stats">
+                <div class="pstat">
+                    <span class="pstat-val" id="ps-level">LVL 1</span>
+                    <span class="pstat-lbl">Rank</span>
+                </div>
+                <div class="pstat">
+                    <span class="pstat-val" id="ps-mocks">0</span>
+                    <span class="pstat-lbl">Mocks</span>
+                </div>
+                <div class="pstat">
+                    <span class="pstat-val" id="ps-best">—</span>
+                    <span class="pstat-lbl">Best Subject</span>
+                </div>
+            </div>
+            <div class="xp-section">
+                <div class="xp-label-row"><span>XP Progress</span><span id="xp-text">0 / 100</span></div>
+                <div class="xp-track">
+                    <div class="xp-bar" id="xp-bar"></div>
+                </div>
+            </div>
+        </div>
+        <div class="why-img"></div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="stats-strip">
+        <div class="stat-pill">
+            <div class="stat-num" id="strip-mocks">0</div>
+            <div class="stat-desc">Total Mocks</div>
+        </div>
+        <div class="stat-pill">
+            <div class="stat-num" id="strip-avg">—</div>
+            <div class="stat-desc">Overall Average</div>
+        </div>
+        <div class="stat-pill">
+            <div class="stat-num" id="strip-best">—</div>
+            <div class="stat-desc">Best Subject</div>
+        </div>
+        <div class="stat-pill">
+            <div class="stat-num" id="strip-worst">—</div>
+            <div class="stat-desc">Needs Work</div>
+        </div>
+    </section>
+
+    <!-- ENTER MARKS SECTION -->
+    <section class="arrivals-section" id="marks">
+        <h5>Log Your Marks</h5>
+
+        <div class="categories">
+            <a href="#marks">Enter Mock</a>
+            <span class="separator">|</span>
+            <a href="#history-section">History</a>
+            <span class="separator">|</span>
+            <a href="#progress-section">Progress</a>
+            <span class="separator">|</span>
+            <a href="#calculator">Calculator</a>
+        </div>
+
+        <!-- ENTER MOCK FORM + LIVE PREVIEW -->
+        <div class="marks-grid">
+            <div class="marks-form-card">
+                <h4>New Mock Session</h4>
+                <p class="card-sub">Fill in the details of your test</p>
+
+                <div class="field-group">
+                    <label>Mock / Test Name</label>
+                    <input type="text" id="mk-name" placeholder="e.g. Mid-Term Mock 1" />
+                </div>
+                <div class="form-row">
+                    <div class="field-group">
+                        <label>Date</label>
+                        <input type="date" id="mk-date" />
+                    </div>
+                    <div class="field-group">
+                        <label>Desired Grade</label>
+                        <select id="mk-desired">
+                            <option value="">Optional</option>
+                            <option>A+</option>
+                            <option>A</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B</option>
+                            <option>B-</option>
+                            <option>C+</option>
+                            <option>C</option>
+                            <option>D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-divider">
+                    <span>Subjects</span>
+                </div>
+
+                <div id="subject-rows"></div>
+                <button class="btn-outline" onclick="addSubjectRow()">+ Add Subject</button>
+                <button class="btn-main" style="width:100%; margin-top: 1rem;" onclick="saveMock()">Save Mock →</button>
+            </div>
+
+            <div class="marks-preview-card">
+                <h4>Live Preview</h4>
+                <p class="card-sub">Updates as you type</p>
+                <div id="preview-content">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p>Start filling in marks to see your preview here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY SECTION -->
+    <section class="history-outer" id="history-section">
+        <div class="history-inner">
+            <div class="section-header-row">
+                <div>
+                    <h5 style="text-align:left; margin:0 0 4px">Mock History</h5>
+                    <p class="card-sub">All your logged sessions</p>
+                </div>
+                <select id="hist-filter" onchange="renderHistory()">
+                    <option value="">All Subjects</option>
+                </select>
+            </div>
+            <div id="history-content">
+                <div class="empty-state">
+                    <div class="empty-icon">📂</div>
+                    <p>No history yet — log your first mock above!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRESS SECTION (the product cards equivalent) -->
+    <section class="clothes" id="progress-section">
+        <!-- Subject improvement cards rendered here by JS -->
+        <div id="progress-cards-wrap" style="grid-column: 1/-1;">
+            <div style="text-align:center; padding: 2rem 0;">
+                <h5 style="margin-bottom: 0.5rem;">Subject Progress</h5>
+                <p class="card-sub" style="text-align:center">Log at least 2 mocks to see improvement cards</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHARTS SECTION (the "final" dark section equivalent) -->
+    <section class="final" id="charts-section">
+        <div class="chart-card">
+            <h4 style="color:white; margin-bottom:0.4rem;">Performance Timeline</h4>
+            <p style="color:#bbb; font-size:0.9rem; margin-bottom:1.2rem;">Average score per mock session</p>
+            <canvas id="ch-timeline" height="180"></canvas>
+        </div>
+        <div class="final-content">
+            <h3>Your Progress<br />at a Glance</h3>
+            <p>Every mock you log feeds into your personal timeline. Watch your curve go up, catch dips early, and stay
+                ahead of where you want to be. Knowledge is power — data is proof.</p>
+            <div class="chart-card" style="margin-top:1.5rem; background: rgba(255,255,255,0.05);">
+                <h4 style="color:white; margin-bottom:0.4rem; font-size:1rem;">Grade Distribution</h4>
+                <canvas id="ch-dist" height="160"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR SECTION -->
+    <section class="calculator-section" id="calculator">
+        <div class="calc-left">
+            <h5 style="text-align:left; margin:0 0 0.3rem">Grade Calculator</h5>
+            <p class="card-sub">Find out what you need on your final exam</p>
+
+            <div class="field-group">
+                <label>Current Grade / Score</label>
+                <input type="text" id="c-cur" placeholder="e.g.  75%   or   B+   or   68" />
+            </div>
+            <div class="form-row">
+                <div class="field-group">
+                    <label>Current Grade Weight (%)</label>
+                    <input type="number" id="c-cw" placeholder="e.g. 60" min="1" max="99" />
+                </div>
+                <div class="field-group">
+                    <label>Final Exam Weight (%)</label>
+                    <input type="number" id="c-fw" placeholder="e.g. 40" min="1" max="99" />
+                </div>
+            </div>
+            <div class="field-group">
+                <label>Desired Final Grade</label>
+                <input type="text" id="c-des" placeholder="e.g.  80%   or   A   or   A-" />
+            </div>
+            <button class="btn-main" onclick="calcGrade()" style="width:100%">Calculate →</button>
+
+            <div class="section-divider" style="margin-top:1.5rem"><span>Grade Scale</span></div>
+            <div id="grade-scale-grid"></div>
+        </div>
+
+        <div class="calc-right">
+            <div class="calc-result-card" id="calc-display">
+                <p class="calc-result-label">Score Needed on Final</p>
+                <div class="calc-big-num" id="c-res">—</div>
+                <div class="calc-grade-letter" id="c-grade-letter"></div>
+                <p class="calc-result-msg" id="c-msg">Enter your values and hit calculate</p>
+            </div>
+
+            <div class="scenarios-card">
+                <h4>What If Scenarios</h4>
+                <p class="card-sub">See what final score gives you what grade</p>
+                <div id="scenarios"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASKS & GOALS SECTION -->
+    <section class="tasks-section" id="tasks">
+        <h5>Tasks & Goals</h5>
+        <div class="categories">
+            <a href="#tasks" onclick="switchTab('todo')" id="tab-todo">Daily Tasks</a>
+            <span class="separator">|</span>
+            <a href="#tasks" onclick="switchTab('goals')" id="tab-goals">Year Goals</a>
+        </div>
+
+        <div class="tasks-grid">
+            <!-- LEFT: Add form -->
+            <div class="task-form-card" id="todo-form-side">
+                <h4>Add Task</h4>
+                <p class="card-sub">Queue your next objective</p>
+                <div class="field-group">
+                    <label>Task</label>
+                    <input type="text" id="todo-in" placeholder="e.g. Revise Chapter 5..."
+                        onkeydown="if(event.key==='Enter')addTodo()" />
+                </div>
+                <div class="form-row">
+                    <div class="field-group">
+                        <label>Priority</label>
+                        <select id="todo-pri">
+                            <option value="h">🔴 High</option>
+                            <option value="m" selected>🟡 Medium</option>
+                            <option value="l">🟢 Low</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Category</label>
+                        <input type="text" id="todo-cat" placeholder="e.g. Physics" />
+                    </div>
+                </div>
+                <button class="btn-main" onclick="addTodo()" style="width:100%">Add Task →</button>
+                <div style="display:flex; gap:0.5rem; margin-top:1rem; flex-wrap:wrap;">
+                    <button class="filter-btn active" id="tf-all" onclick="filterTodos('all')">All</button>
+                    <button class="filter-btn" id="tf-act" onclick="filterTodos('act')">Active</button>
+                    <button class="filter-btn" id="tf-done" onclick="filterTodos('done')">Done</button>
+                    <button class="filter-btn" onclick="clearDone()" style="margin-left:auto">Clear Done</button>
+                </div>
+            </div>
+
+            <div class="task-form-card" id="goals-form-side" style="display:none;">
+                <h4>Set a Goal</h4>
+                <p class="card-sub">Define your annual objective</p>
+                <div class="field-group">
+                    <label>Goal Title</label>
+                    <input type="text" id="g-title" placeholder="e.g. Score A in Mathematics" />
+                </div>
+                <div class="field-group">
+                    <label>Description</label>
+                    <textarea id="g-desc" placeholder="What does success look like?"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="field-group">
+                        <label>Category</label>
+                        <select id="g-cat">
+                            <option value="acad">🎓 Academic</option>
+                            <option value="exam">📝 Exam Prep</option>
+                            <option value="study">📚 Study Habits</option>
+                            <option value="health">💪 Health</option>
+                            <option value="extra">🏆 Extracurricular</option>
+                            <option value="pers">⭐ Personal</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>Deadline</label>
+                        <input type="date" id="g-dl" />
+                    </div>
+                </div>
+                <button class="btn-main" onclick="addGoal()" style="width:100%">Set Goal →</button>
+            </div>
+
+            <!-- RIGHT: List -->
+            <div class="task-list-card">
+                <div class="section-header-row" style="margin-bottom:1rem;">
+                    <h4 id="list-title">Today's Tasks</h4>
+                    <span class="card-sub" id="task-count">0 tasks</span>
+                </div>
+                <div id="task-list-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI ASSISTANT -->
+    <button class="ai-fab" onclick="toggleAI()" id="ai-fab" title="Ask ARIA">🤖</button>
+    <div class="ai-panel" id="ai-panel">
+        <div class="ai-header">
+            <div class="ai-avatar">🤖</div>
+            <div>
+                <div class="ai-name">ARIA</div>
+                <div class="ai-status">● Online — AI Study Companion</div>
+            </div>
+            <button class="ai-close" onclick="toggleAI()">✕</button>
+        </div>
+        <div class="ai-messages" id="ai-msgs">
+            <div class="ai-msg bot">Hey! I'm <strong>ARIA</strong> 👋 Ask me anything — grades, study tips, how to use
+                ACADEX, or just need a pep talk!</div>
+        </div>
+        <div class="ai-input-row">
+            <input type="text" id="ai-in" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')sendAI()" />
+            <button onclick="sendAI()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER (matching Khuzeema's exact footer style) -->
+    <footer class="footer" id="contact">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z">
+                </path>
+            </svg>
+        </div>
+
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>ACADEX</h2>
+                <p>Track every mark. Own every grade. Built for students who mean business.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Features</h4>
+                <a href="#marks">Log Marks</a>
+                <a href="#history-section">Mock History</a>
+                <a href="#progress-section">Progress Tracker</a>
+                <a href="#calculator">Grade Calculator</a>
+                <a href="#tasks">Tasks & Goals</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="#">Study Tips</a>
+                <a href="#">Exam Strategies</a>
+                <a href="#">Grade Scales</a>
+                <a href="#">Contact</a>
+                <a href="#">FAQ</a>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Stay Motivated</h4>
+                <p>Get weekly study tips and performance insights delivered to you.</p>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <div class="input-wrapper">
+                        <input type="email" placeholder="Enter your email" required />
+                        <button type="submit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+                <div class="payment-methods">
+                    <span>Study tools we love:</span>
+                    <div class="payment-icons">
+                        <span title="Notion">📓</span>
+                        <span title="Flashcards">🃏</span>
+                        <span title="Pomodoro">⏱️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ACADEX. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+            </p>
+            <p class="footer-tagline">Made with <span class="heart">❤️</span> for students who actually want to improve
+            </p>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+
+        // ════════════════════════════════
+        //  STATE & STORAGE
+        // ════════════════════════════════
+        let S = { user: null, mocks: [], todos: [], goals: [] };
+
+        function save() { if (S.user) localStorage.setItem('acadex_' + S.user.email, JSON.stringify(S)); }
+        function load(email) {
+            const d = localStorage.getItem('acadex_' + email);
+            if (d) { S = JSON.parse(d); } else { S.mocks = []; S.todos = []; S.goals = []; }
+        }
+
+        // ════════════════════════════════
+        //  LOGIN
+        // ════════════════════════════════
+        const savedEmail = localStorage.getItem('acadex_last');
+        if (savedEmail) document.getElementById('login-email').value = savedEmail;
+
+        function doLogin() {
+            const em = document.getElementById('login-email').value.trim();
+            const nm = document.getElementById('login-name').value.trim();
+            if (!em || !em.includes('@')) { showToast('Please enter a valid email'); return; }
+            if (!nm) { showToast('Tell us your name!'); return; }
+            S.user = { email: em, name: nm };
+            load(em);
+            S.user = { email: em, name: nm };
+            localStorage.setItem('acadex_last', em);
+            document.getElementById('login-overlay').style.opacity = '0';
+            setTimeout(() => document.getElementById('login-overlay').style.display = 'none', 400);
+            document.getElementById('greet-name').textContent = `Hey, ${nm} 👋`;
+            document.getElementById('ai-msgs').innerHTML = `<div class="ai-msg bot">Hey ${nm}! I'm <strong>ARIA</strong> 👋 Ask me anything — grades, study tips, or how to use ACADEX!</div>`;
+            save(); updateXP(); refreshAll();
+        }
+
+        // ════════════════════════════════
+        //  XP / LEVEL
+        // ════════════════════════════════
+        function updateXP() {
+            const xp = S.mocks.length * 50 + S.todos.filter(t => t.done).length * 10 + S.goals.length * 20;
+            const lv = Math.floor(xp / 100) + 1;
+            const titles = ['Rookie', 'Scholar', 'Tactician', 'Strategist', 'Champion', 'Legend'];
+            document.getElementById('ps-level').textContent = `LVL ${lv} · ${titles[Math.min(lv - 1, 5)]}`;
+            document.getElementById('xp-text').textContent = `${xp % 100} / 100`;
+            document.getElementById('xp-bar').style.width = (xp % 100) + '%';
+        }
+
+        // ════════════════════════════════
+        //  HELPERS
+        // ════════════════════════════════
+        const gpct = s => s.total > 0 ? (s.obtained / s.total * 100) : 0;
+        function getGrade(p) {
+            if (p >= 90) return 'A+'; if (p >= 85) return 'A'; if (p >= 80) return 'A-';
+            if (p >= 75) return 'B+'; if (p >= 70) return 'B'; if (p >= 65) return 'B-';
+            if (p >= 60) return 'C+'; if (p >= 55) return 'C'; if (p >= 50) return 'C-';
+            if (p >= 40) return 'D'; return 'F';
+        }
+        function getBadgeClass(p) {
+            if (p >= 80) return 'badge-a'; if (p >= 65) return 'badge-b'; if (p >= 55) return 'badge-c'; if (p >= 40) return 'badge-d'; return 'badge-f';
+        }
+        function badge(p) { return `<span class="grade-badge ${getBadgeClass(p)}">${getGrade(p)}</span>`; }
+        function mavg(m) { return m.subjects.length ? m.subjects.reduce((a, s) => a + gpct(s), 0) / m.subjects.length : 0; }
+
+        // ════════════════════════════════
+        //  MARKS / SUBJECTS
+        // ════════════════════════════════
+        function addSubjectRow() {
+            const wrap = document.getElementById('subject-rows');
+            const row = document.createElement('div');
+            row.className = 'subject-row';
+            row.innerHTML = `
+        <input type="text" class="sn" placeholder="Subject name" />
+        <input type="number" class="so" placeholder="Obtained" min="0" />
+        <input type="number" class="st" placeholder="Total" min="1" />
+        <button class="btn-remove" onclick="this.closest('.subject-row').remove(); updatePreview()">✕</button>`;
+            wrap.appendChild(row);
+            row.querySelectorAll('input').forEach(i => i.addEventListener('input', updatePreview));
+        }
+
+        function getSubs() {
+            return [...document.querySelectorAll('#subject-rows .subject-row')].map(r => ({
+                name: r.querySelector('.sn').value.trim(),
+                obtained: parseFloat(r.querySelector('.so').value) || 0,
+                total: parseFloat(r.querySelector('.st').value) || 100
+            })).filter(s => s.name);
+        }
+
+        function updatePreview() {
+            const subs = getSubs();
+            const el = document.getElementById('preview-content');
+            if (!subs.length) {
+                el.innerHTML = `<div class="empty-state"><div class="empty-icon">📝</div><p>Start filling in marks to see your preview here</p></div>`;
+                return;
+            }
+            let total = 0;
+            let rows = subs.map(s => {
+                const p = gpct(s); total += p;
+                return `<tr><td><strong>${s.name}</strong></td><td>${s.obtained}/${s.total}</td><td>${p.toFixed(1)}%</td><td>${badge(p)}</td></tr>`;
+            }).join('');
+            const avg = total / subs.length;
+            el.innerHTML = `
+        <table class="preview-table">
+          <thead><tr><th>Subject</th><th>Score</th><th>%</th><th>Grade</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="preview-avg">
+          <span>Average</span>
+          <strong style="color:var(--spicy-paprika); font-size:1.4rem">${avg.toFixed(1)}%</strong>
+          ${badge(avg)}
+        </div>`;
+        }
+        document.getElementById('subject-rows').addEventListener('input', updatePreview);
+
+        function saveMock() {
+            const name = document.getElementById('mk-name').value.trim();
+            const date = document.getElementById('mk-date').value;
+            const desired = document.getElementById('mk-desired').value;
+            const subs = getSubs();
+            if (!name) { showToast('Give your mock a name first!'); return; }
+            if (!subs.length) { showToast('Add at least one subject'); return; }
+            S.mocks.push({ id: Date.now(), name, date, desired, subjects: subs });
+            save(); updateXP(); refreshAll();
+            showToast('Mock saved! 🎉');
+            document.getElementById('mk-name').value = '';
+            document.getElementById('subject-rows').innerHTML = '';
+            addSubjectRow(); updatePreview();
+        }
+
+        // ════════════════════════════════
+        //  REFRESH ALL
+        // ════════════════════════════════
+        function refreshAll() {
+            updateStatsStrip();
+            updateHeroStats();
+            renderHistory();
+            renderProgressCards();
+            renderCharts();
+            renderTodosOrGoals();
+        }
+
+        function updateStatsStrip() {
+            const avgs = S.mocks.map(mavg);
+            const ov = avgs.length ? (avgs.reduce((a, b) => a + b, 0) / avgs.length).toFixed(1) + '%' : '—';
+            document.getElementById('strip-mocks').textContent = S.mocks.length;
+            document.getElementById('strip-avg').textContent = ov;
+            document.getElementById('h-mocks').textContent = S.mocks.length;
+            document.getElementById('h-avg').textContent = ov;
+            document.getElementById('h-tasks').textContent = S.todos.filter(t => !t.done).length;
+            document.getElementById('ps-mocks').textContent = S.mocks.length;
+            // best/worst
+            const sm = {};
+            S.mocks.forEach(m => m.subjects.forEach(s => { if (!sm[s.name]) sm[s.name] = []; sm[s.name].push(gpct(s)); }));
+            const sa = Object.entries(sm).map(([n, a]) => ({ n, avg: a.reduce((x, y) => x + y, 0) / a.length }));
+            if (sa.length) {
+                sa.sort((a, b) => b.avg - a.avg);
+                document.getElementById('strip-best').textContent = sa[0].n;
+                document.getElementById('strip-worst').textContent = sa[sa.length - 1].n;
+                document.getElementById('ps-best').textContent = sa[0].n;
+            }
+            document.getElementById('tb-mocks') && (document.getElementById('tb-mocks').textContent = S.mocks.length);
+        }
+        function updateHeroStats() { updateStatsStrip(); }
+
+        // ════════════════════════════════
+        //  HISTORY
+        // ════════════════════════════════
+        function renderHistory() {
+            const fv = document.getElementById('hist-filter').value;
+            const allSubs = new Set();
+            S.mocks.forEach(m => m.subjects.forEach(s => allSubs.add(s.name)));
+            const sel = document.getElementById('hist-filter'); const cur = sel.value;
+            sel.innerHTML = '<option value="">All Subjects</option>';
+            allSubs.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; if (s === cur) o.selected = true; sel.appendChild(o); });
+            const mks = fv ? S.mocks.filter(m => m.subjects.some(s => s.name === fv)) : S.mocks;
+            const el = document.getElementById('history-content');
+            if (!mks.length) { el.innerHTML = `<div class="empty-state"><div class="empty-icon">📂</div><p>No history yet — log your first mock above!</p></div>`; return; }
+            el.innerHTML = [...mks].reverse().map(m => {
+                const a = mavg(m);
+                return `<div class="history-row">
+          <div class="history-row-head" onclick="toggleHR('hr_${m.id}')">
+            <div><strong>${m.name}</strong><span class="hist-date">${m.date}</span></div>
+            <div style="display:flex;align-items:center;gap:10px">${badge(a)}<strong style="color:var(--spicy-paprika)">${a.toFixed(1)}%</strong><span class="expand-icon">▼</span></div>
+          </div>
+          <div id="hr_${m.id}" class="history-row-body">
+            <table class="preview-table">
+              <thead><tr><th>Subject</th><th>Obtained</th><th>Total</th><th>%</th><th>Grade</th></tr></thead>
+              <tbody>${m.subjects.map(s => `<tr><td>${s.name}</td><td>${s.obtained}</td><td>${s.total}</td><td>${gpct(s).toFixed(1)}%</td><td>${badge(gpct(s))}</td></tr>`).join('')}</tbody>
+            </table>
+            ${m.desired ? `<p style="margin-top:10px;font-size:0.85rem;color:var(--grey)">Target grade: <strong style="color:var(--spicy-paprika)">${m.desired}</strong></p>` : ''}
+            <div style="text-align:right;margin-top:10px"><button class="btn-outline btn-sm" onclick="deleteMock(${m.id})">Delete</button></div>
+          </div>
+        </div>`;
+            }).join('');
+        }
+        function toggleHR(id) { const e = document.getElementById(id); e.style.display = e.style.display === 'block' ? 'none' : 'block'; }
+        function deleteMock(id) { S.mocks = S.mocks.filter(m => m.id !== id); save(); refreshAll(); showToast('Mock deleted'); }
+
+        // ════════════════════════════════
+        //  PROGRESS CARDS (like product cards)
+        // ════════════════════════════════
+        function renderProgressCards() {
+            const wrap = document.getElementById('progress-cards-wrap');
+            if (S.mocks.length < 2) {
+                wrap.innerHTML = `<div style="text-align:center; padding: 2rem 0; grid-column:1/-1"><h5 style="margin-bottom:0.5rem">Subject Progress</h5><p class="card-sub" style="text-align:center">Log at least 2 mocks to see improvement cards</p></div>`;
+                return;
+            }
+            const last = S.mocks[S.mocks.length - 1];
+            const prev = S.mocks[S.mocks.length - 2];
+            const allSubs = new Set([...last.subjects.map(s => s.name), ...prev.subjects.map(s => s.name)]);
+            let cards = `<h5 style="grid-column:1/-1; margin-bottom:0">Subject Progress</h5><p class="card-sub" style="grid-column:1/-1;text-align:center;margin-bottom:0.5rem">Latest vs previous mock</p>`;
+            allSubs.forEach(sub => {
+                const l = last.subjects.find(s => s.name === sub);
+                const p = prev.subjects.find(s => s.name === sub);
+                if (!l || !p) return;
+                const lp = gpct(l), pp = gpct(p), diff = lp - pp;
+                const arrow = diff > 0 ? '↑' : diff < 0 ? '↓' : '→';
+                const diffClass = diff > 0 ? 'diff-up' : diff < 0 ? 'diff-down' : 'diff-same';
+                cards += `
+          <div class="product">
+            <div class="product-img progress-card-img" style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--spicy-paprika)">
+              <div style="font-size:2.5rem;font-weight:800;color:white">${lp.toFixed(0)}%</div>
+              <div style="color:rgba(255,255,255,0.85);font-size:1rem;margin-top:4px">${badge(lp)}</div>
+              <span class="product-badge">${diff > 0 ? 'Improved' : diff < 0 ? 'Dropped' : 'Same'}</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">${sub}</h3>
+              <div class="price-rating">
+                <span class="price" style="font-size:1rem">${lp.toFixed(1)}%</span>
+                <span class="${diffClass}">${arrow} ${Math.abs(diff).toFixed(1)}% vs prev</span>
+              </div>
+              <div class="pbar-wrap"><div class="pbar-fill" style="width:${lp}%"></div></div>
+            </div>
+          </div>`;
+            });
+            wrap.innerHTML = cards;
+        }
+
+        // ════════════════════════════════
+        //  CHARTS
+        // ════════════════════════════════
+        let cTL = null, cDI = null;
+        function renderCharts() {
+            const M = S.mocks;
+            const tlCtx = document.getElementById('ch-timeline').getContext('2d');
+            if (cTL) cTL.destroy();
+            cTL = new Chart(tlCtx, {
+                type: 'line',
+                data: {
+                    labels: M.map(m => m.name.substring(0, 12)),
+                    datasets: [{ label: 'Avg %', data: M.map(mavg), borderColor: 'var(--spicy-paprika)', backgroundColor: 'rgba(207,92,54,0.12)', tension: 0.4, pointBackgroundColor: 'var(--apricot-cream)', pointRadius: 5, fill: true, borderWidth: 2 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#bbb', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }, y: { ticks: { color: '#bbb', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' }, min: 0, max: 100 } } }
+            });
+            const dCtx = document.getElementById('ch-dist').getContext('2d');
+            if (cDI) cDI.destroy();
+            const gr = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+            S.mocks.forEach(m => m.subjects.forEach(s => {
+                const g = getGrade(gpct(s));
+                if (g.startsWith('A')) gr.A++; else if (g.startsWith('B')) gr.B++; else if (g.startsWith('C')) gr.C++; else if (g.startsWith('D')) gr.D++; else gr.F++;
+            }));
+            cDI = new Chart(dCtx, {
+                type: 'doughnut',
+                data: { labels: ['A', 'B', 'C', 'D', 'F'], datasets: [{ data: Object.values(gr), backgroundColor: ['#cf5c36', '#efc88b', '#eee5e9', '#7c7c7c', '#333'], borderColor: '#111', borderWidth: 2 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#ccc', font: { size: 11 } } } } }
+            });
+        }
+
+        // ════════════════════════════════
+        //  CALCULATOR
+        // ════════════════════════════════
+        function g2n(g) {
+            g = g.trim().toUpperCase().replace('%', '');
+            const m = { 'A+': 97, 'A': 94, 'A-': 91, 'B+': 87, 'B': 84, 'B-': 81, 'C+': 77, 'C': 74, 'C-': 71, 'D+': 67, 'D': 64, 'D-': 61, 'F': 50 };
+            return m[g] !== undefined ? m[g] : isNaN(parseFloat(g)) ? null : parseFloat(g);
+        }
+        function n2g(n) {
+            if (n >= 97) return 'A+'; if (n >= 94) return 'A'; if (n >= 91) return 'A-'; if (n >= 87) return 'B+';
+            if (n >= 84) return 'B'; if (n >= 81) return 'B-'; if (n >= 77) return 'C+'; if (n >= 74) return 'C';
+            if (n >= 71) return 'C-'; if (n >= 64) return 'D'; return 'F';
+        }
+        function calcGrade() {
+            const cur = g2n(document.getElementById('c-cur').value);
+            const cw = parseFloat(document.getElementById('c-cw').value);
+            const fw = parseFloat(document.getElementById('c-fw').value);
+            const des = g2n(document.getElementById('c-des').value);
+            if (cur === null || isNaN(cw) || isNaN(fw) || des === null) { showToast('Fill in all fields first'); return; }
+            const need = (des - (cur * (cw / 100))) / (fw / 100);
+            const rEl = document.getElementById('c-res');
+            const gEl = document.getElementById('c-grade-letter');
+            const mEl = document.getElementById('c-msg');
+            rEl.textContent = need.toFixed(1) + '%';
+            if (need > 100) { gEl.textContent = 'Not Possible'; gEl.style.color = '#e74c3c'; mEl.textContent = 'Score needed exceeds 100% — time to rethink your strategy!'; }
+            else if (need < 0) { gEl.textContent = 'Already Secured! 🎉'; gEl.style.color = '#27ae60'; mEl.textContent = "You already have your desired grade — just don't bomb the final!"; }
+            else { gEl.textContent = n2g(need); gEl.style.color = 'var(--spicy-paprika)'; mEl.textContent = need >= 80 ? 'High target — grind time 💪' : need >= 60 ? 'Achievable — stay focused ⚡' : 'Within reach — keep it up 🎯'; }
+            document.getElementById('scenarios').innerHTML = [100, 90, 80, 70, 60].map(sc => {
+                const fin = (cur * (cw / 100) + sc * (fw / 100)).toFixed(1);
+                return `<div class="scenario-row"><span>If final = ${sc}%</span><div>${badge(parseFloat(fin))} <strong style="color:var(--spicy-paprika)">${fin}%</strong></div></div>`;
+            }).join('');
+        }
+        function renderGradeScale() {
+            const sc = [['A+', '97+'], ['A', '94'], ['A-', '91'], ['B+', '87'], ['B', '84'], ['B-', '81'], ['C+', '77'], ['C', '74'], ['D', '64'], ['F', '<64']];
+            document.getElementById('grade-scale-grid').innerHTML = sc.map(([g, r]) => `<div class="scale-pill"><strong>${g}</strong><span>${r}</span></div>`).join('');
+        }
+
+        // ════════════════════════════════
+        //  TODO / GOALS TABS
+        // ════════════════════════════════
+        let activeTab = 'todo', todoFilter = 'all';
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.getElementById('todo-form-side').style.display = tab === 'todo' ? 'block' : 'none';
+            document.getElementById('goals-form-side').style.display = tab === 'goals' ? 'block' : 'none';
+            document.getElementById('list-title').textContent = tab === 'todo' ? "Today's Tasks" : "Year Goals";
+            document.getElementById('tab-todo').style.color = tab === 'todo' ? 'var(--spicy-paprika)' : '';
+            document.getElementById('tab-goals').style.color = tab === 'goals' ? 'var(--spicy-paprika)' : '';
+            renderTodosOrGoals();
+        }
+
+        function renderTodosOrGoals() { activeTab === 'todo' ? renderTodos() : renderGoals(); }
+
+        // TODOS
+        function addTodo() {
+            const tx = document.getElementById('todo-in').value.trim();
+            if (!tx) { showToast('Write a task first!'); return; }
+            S.todos.unshift({ id: Date.now(), text: tx, pri: document.getElementById('todo-pri').value, cat: document.getElementById('todo-cat').value.trim(), done: false });
+            document.getElementById('todo-in').value = ''; document.getElementById('todo-cat').value = '';
+            save(); updateXP(); renderTodos(); updateHeroStats();
+            showToast('Task added!');
+        }
+        function toggleTodo(id) { const t = S.todos.find(t => t.id === id); if (t) { t.done = !t.done; save(); updateXP(); renderTodos(); updateHeroStats(); } }
+        function delTodo(id) { S.todos = S.todos.filter(t => t.id !== id); save(); renderTodos(); }
+        function filterTodos(f) {
+            todoFilter = f;
+            ['all', 'act', 'done'].forEach(x => { const e = document.getElementById('tf-' + x); if (e) { e.classList.toggle('active', x === f); } });
+            renderTodos();
+        }
+        function clearDone() { S.todos = S.todos.filter(t => !t.done); save(); renderTodos(); }
+
+        function renderTodos() {
+            let ts = S.todos;
+            if (todoFilter === 'act') ts = ts.filter(t => !t.done);
+            if (todoFilter === 'done') ts = ts.filter(t => t.done);
+            const el = document.getElementById('task-list-content');
+            document.getElementById('task-count').textContent = `${S.todos.length} tasks · ${S.todos.filter(t => t.done).length} done`;
+            if (!ts.length) { el.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><p>Nothing here yet</p></div>`; return; }
+            const pDot = { h: '🔴', m: '🟡', l: '🟢' };
+            el.innerHTML = ts.map(t => `
+        <div class="task-item">
+          <span class="pri-dot">${pDot[t.pri] || '🟡'}</span>
+          <div class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTodo(${t.id})">${t.done ? '✓' : ''}</div>
+          <div class="task-text ${t.done ? 'done' : ''}" onclick="toggleTodo(${t.id})">${t.text}${t.cat ? `<span class="task-cat">[${t.cat}]</span>` : ''}</div>
+          <button class="task-del" onclick="delTodo(${t.id})">✕</button>
+        </div>`).join('');
+        }
+
+        // GOALS
+        const catColors = { acad: 'var(--spicy-paprika)', exam: '#3498db', study: '#27ae60', health: '#e91e63', extra: '#9b59b6', pers: 'var(--apricot-cream)' };
+        function addGoal() {
+            const tt = document.getElementById('g-title').value.trim();
+            if (!tt) { showToast('Give your goal a title!'); return; }
+            S.goals.push({ id: Date.now(), title: tt, desc: document.getElementById('g-desc').value.trim(), cat: document.getElementById('g-cat').value, dl: document.getElementById('g-dl').value, prog: 0 });
+            document.getElementById('g-title').value = ''; document.getElementById('g-desc').value = '';
+            save(); updateXP(); renderGoals();
+            showToast('Goal set! 🎯');
+        }
+        function updGoal(id, v) { const g = S.goals.find(g => g.id === id); if (g) { g.prog = parseInt(v); save(); } }
+        function delGoal(id) { S.goals = S.goals.filter(g => g.id !== id); save(); renderGoals(); }
+        function renderGoals() {
+            const el = document.getElementById('task-list-content');
+            document.getElementById('task-count').textContent = `${S.goals.length} goals`;
+            if (!S.goals.length) { el.innerHTML = `<div class="empty-state"><div class="empty-icon">🎯</div><p>No goals yet — set your first one!</p></div>`; return; }
+            el.innerHTML = S.goals.map(g => `
+        <div class="goal-item" style="border-left: 3px solid ${catColors[g.cat] || 'var(--spicy-paprika)'}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+            <strong>${g.title}</strong>
+            <button class="task-del" onclick="delGoal(${g.id})">✕</button>
+          </div>
+          ${g.desc ? `<p style="font-size:0.85rem;color:var(--grey);margin-bottom:6px">${g.desc}</p>` : ''}
+          <div style="display:flex;gap:12px;font-size:0.8rem;color:var(--grey);margin-bottom:10px">
+            <span>${g.cat}</span>${g.dl ? `<span>⏱ ${g.dl}</span>` : ''}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:5px"><span>Progress</span><span style="color:var(--spicy-paprika);font-weight:600">${g.prog}%</span></div>
+          <div class="pbar-wrap"><div class="pbar-fill" style="width:${g.prog}%;background:${catColors[g.cat] || 'var(--spicy-paprika)'}"></div></div>
+          <input type="range" min="0" max="100" value="${g.prog}" style="width:100%;margin-top:8px;accent-color:var(--spicy-paprika)" oninput="updGoal(${g.id},this.value);this.previousElementSibling.previousElementSibling.querySelector('span:last-child').textContent=this.value+'%';this.previousElementSibling.style.width=this.value+'%'">
+        </div>`).join('');
+        }
+
+        // ════════════════════════════════
+        //  AI ARIA
+        // ════════════════════════════════
+        let aiOpen = false;
+        function toggleAI() {
+            aiOpen = !aiOpen;
+            document.getElementById('ai-panel').classList.toggle('open', aiOpen);
+            if (aiOpen) document.getElementById('ai-in').focus();
+        }
+        async function sendAI() {
+            const inp = document.getElementById('ai-in');
+            const msg = inp.value.trim(); if (!msg) return; inp.value = '';
+            const box = document.getElementById('ai-msgs');
+            box.innerHTML += `<div class="ai-msg user">${msg}</div>`;
+            box.scrollTop = box.scrollHeight;
+            const ctx = S.mocks.length ? `Student has ${S.mocks.length} mocks, overall avg ${(S.mocks.reduce((a, m) => a + mavg(m), 0) / S.mocks.length).toFixed(1)}%.` : 'No mocks logged yet.';
+            const sp = `You are ARIA, an encouraging AI study companion inside ACADEX (a student performance tracker). Be friendly, concise, and helpful. ${ctx} Help with grades, study strategies, calculator use, or motivation. Max 100 words. Use 1 emoji max.`;
+            const thk = document.createElement('div'); thk.className = 'ai-msg bot'; thk.innerHTML = '<em style="color:#aaa">Thinking...</em>'; box.appendChild(thk); box.scrollTop = box.scrollHeight;
+            try {
+                const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: sp, messages: [{ role: 'user', content: msg }] }) });
+                const d = await r.json(); thk.innerHTML = d.content?.[0]?.text || 'Sorry, try again!';
+            } catch (e) { thk.innerHTML = 'Connection issue — try again!'; }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // ════════════════════════════════
+        //  TOAST
+        // ════════════════════════════════
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // ════════════════════════════════
+        //  INIT
+        // ════════════════════════════════
+        document.getElementById('mk-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('g-dl').value = new Date(new Date().getFullYear(), 11, 31).toISOString().split('T')[0];
+        addSubjectRow();
+        renderGradeScale();
+        renderCharts();
+        renderTodos();
+
+    </script>
+
+</body>
+
+</html>
